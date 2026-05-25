@@ -5,7 +5,7 @@ function init(plugin)
     app.alert("Pico8 loader loaded")
     local success, result = pcall(function()
         plugin:newFileFormat {
-            --binary = false,
+            binary = false,
             name = "Pico8 Cart File",
             supports = FormatSupport.INDEXED,
             onload = function(ev)
@@ -16,10 +16,11 @@ function init(plugin)
                 app.alert("TODO")
                 return false
             end,
-            extensions = { "p8" },
+            extension = "p8",
         }
     end)
     if not success then
-        app.alert(tostring(result))
+        app.alert("Failure adding p8 file format")
+        return
     end
 end
