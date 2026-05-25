@@ -1,0 +1,3 @@
+[submodule "Aseprite-Library"]
+	path = Aseprite-Library
+	url = https://github.com/RampantDespair/Aseprite-Library.git

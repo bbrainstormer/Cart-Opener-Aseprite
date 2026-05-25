@@ -1,0 +1,3 @@
+{
+  "workspace.library": ["./Aseprite-Library/Aseprite-Library.lua"]
+}
