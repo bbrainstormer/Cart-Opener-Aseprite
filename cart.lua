@@ -122,3 +122,5 @@ function Cart.Cartridge:new(o)
 end
 
 Cart.Defaults = Cart.Defaults or {}
+
+return Cart

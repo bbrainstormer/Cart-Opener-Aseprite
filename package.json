@@ -2,12 +2,18 @@
   "name": "pico8-loader",
   "displayName": "Pico8 cart loader",
   "description": "Lets you edit pico8 cart files",
-  "version": "0",
+  "version": "0.1",
   "author": {
     "name": "bbrainstormer"
   },
-  "categories": ["Scripts"],
+  "categories": [
+    "Scripts"
+  ],
   "contributes": {
-    "scripts": [{"path": "./p8-plugin.lua"}]
+    "scripts": [
+      {
+        "path": "./p8-plugin.lua"
+      }
+    ]
   }
 }

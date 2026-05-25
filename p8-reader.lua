@@ -118,9 +118,8 @@ end
 ---@return music_frame[]
 function P8Reader.parse_music(data)
     local frames = {} ---@type music_frame[]
-    for i, frame in ipairs(data) do
+    for _, frame in ipairs(data) do
         if (#frame == 0) then
-            print("skipping empty string...")
             goto continue
         end
         local split = assert(frame:find(" "), "malformed music data")
@@ -136,22 +135,17 @@ function P8Reader.parse_music(data)
     return frames
 end
 
----Imports a pico8 cart file
----@param filename string
+---Imports a pico8 cart file. Does not close the file upon completion
+---@param file file*
 ---@return Cartridge?
-function P8Reader.import(filename)
-    if not filename:match("%.p8$") then
-        print("Not a valid pico8 cart file (.p8.png not supported)")
-        return nil
-    end
-
+function P8Reader.import(file)
     ---@type table<string, string[]> Each section is a list of lines
     local sections = {}
 
     local section_name = "header"
     ---@type string[]
     local section = {}
-    for l in io.lines(filename) do
+    for l in file:lines() do
         if type(l) ~= "string" then
             goto continue
         end
@@ -311,3 +305,5 @@ function P8Reader.dump(cart, filename, overwrite)
     f:close()
     return true
 end
+
+return P8Reader
