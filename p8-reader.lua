@@ -227,7 +227,6 @@ function P8Reader.dump(cart, filename, overwrite)
     end
     -- Sprite flags next
     if cart.sprite_flags and #cart.sprite_flags > 0 then
-        print("saving sprite flags")
         if #cart.sprite_flags ~= 256 then
             print("Error: There must be 256 sprite flags")
         end
@@ -290,7 +289,6 @@ function P8Reader.dump(cart, filename, overwrite)
     end
 
     if cart.music then
-        print(#cart.music)
         f:write("__music__\n")
         for _, frame in ipairs(cart.music) do
             f:write(("%02x"):format(frame.flags))
